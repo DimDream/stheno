@@ -21,9 +21,26 @@ zatan.html          杂谈 · 子页面
 posts/*.html        文章页（内容即对话框台词）
 assets/css/style.css  样式
 assets/js/app.js      舞台缩放 / 打字机对话框 / 彩蛋
-assets/img/           背景.png / 丝西娜.png / favicon.png
+assets/img/           背景.webp / 丝西娜.webp / favicon.png + PNG 降级图
+assets/img - 原始/    高分辨率原图（仅用于重新生成优化图）
+tools/optimize_images.mjs  可选的图片优化脚本
 posts.json          全站内容数据
 build.py            静态生成器
+```
+
+## 图片与加载性能
+
+站点默认使用 WebP：背景约 120KB、立绘约 217KB、favicon 仅 3KB（原 PNG 分别约 928KB / 638KB / 382KB）。
+`<picture>` 与 CSS `@supports` 会为不支持 WebP 的老浏览器自动回退到 PNG，同时对两张主图做 `preload`，立绘标记为高优先级。
+
+更换原图后需要重新生成优化图片（站点本身仍是零依赖，只有这一步需要 Node.js）：
+
+```bash
+cd tools
+npm install
+node optimize_images.mjs
+cd ..
+python build.py
 ```
 
 ## 更新内容

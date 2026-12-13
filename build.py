@@ -161,6 +161,8 @@ body{background:__BG__;color:var(--parchment);font-family:"PingFang SC","Hiragin
 
 /* ---- 场景 ---- */
 .scene-bg{position:absolute;left:0;top:0;right:0;bottom:0;background-image:url("../img/背景.png");background-size:cover;background-position:center center;z-index:0}
+/* 现代浏览器改用体积更小的 WebP（降级：不支持时继续用上面的 PNG） */
+@supports (background-image:url("data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA")){.scene-bg{background-image:url("../img/背景.webp")}}
 .halo{position:absolute;left:50%;top:330px;width:540px;height:540px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,205,130,.13),transparent 65%);animation:halo 6s ease-in-out infinite;pointer-events:none;z-index:1}
 @keyframes halo{0%,100%{opacity:.55}50%{opacity:.95}}
 .vignette{position:absolute;left:0;top:0;right:0;bottom:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(4,2,1,.62) 100%);pointer-events:none;z-index:5}
@@ -520,6 +522,8 @@ TEMPLATE = """<!DOCTYPE html>
 <meta name="description" content="丝西娜的酒馆 — 深夜仍营业的个人博客">
 <title>{title}</title>
 <link rel="icon" type="image/png" href="{prefix}assets/img/favicon.png">
+<link rel="preload" as="image" type="image/webp" href="{prefix}assets/img/丝西娜.webp" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="{prefix}assets/img/背景.webp">
 <link rel="stylesheet" href="{prefix}assets/css/style.css">
 </head>
 <body data-page="{page_id}">
@@ -527,7 +531,7 @@ TEMPLATE = """<!DOCTYPE html>
 <div id="stage" class="stage">
   <div class="scene-bg"></div>
   <div class="halo"></div>
-  <img class="stheno" src="{prefix}assets/img/丝西娜.png" alt="酒馆女老板丝西娜">
+  <picture><source srcset="{prefix}assets/img/丝西娜.webp" type="image/webp"><img class="stheno" src="{prefix}assets/img/丝西娜.png" alt="酒馆女老板丝西娜" width="1200" height="1600" fetchpriority="high"></picture>
   <button class="stheno-click" id="sthenoBtn" type="button" aria-label="和丝西娜说句话"><span class="stheno-hint">?</span></button>
   <div class="vignette"></div>
   <header class="sign">
@@ -577,9 +581,26 @@ zatan.html          杂谈 · 子页面
 posts/*.html        文章页（内容即对话框台词）
 assets/css/style.css  样式
 assets/js/app.js      舞台缩放 / 打字机对话框 / 彩蛋
-assets/img/           背景.png / 丝西娜.png / favicon.png
+assets/img/           背景.webp / 丝西娜.webp / favicon.png + PNG 降级图
+assets/img - 原始/    高分辨率原图（仅用于重新生成优化图）
+tools/optimize_images.mjs  可选的图片优化脚本
 posts.json          全站内容数据
 build.py            静态生成器
+```
+
+## 图片与加载性能
+
+站点默认使用 WebP：背景约 120KB、立绘约 217KB、favicon 仅 3KB（原 PNG 分别约 928KB / 638KB / 382KB）。
+`<picture>` 与 CSS `@supports` 会为不支持 WebP 的老浏览器自动回退到 PNG，同时对两张主图做 `preload`，立绘标记为高优先级。
+
+更换原图后需要重新生成优化图片（站点本身仍是零依赖，只有这一步需要 Node.js）：
+
+```bash
+cd tools
+npm install
+node optimize_images.mjs
+cd ..
+python build.py
 ```
 
 ## 更新内容

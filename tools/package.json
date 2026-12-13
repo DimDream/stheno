@@ -1,0 +1,11 @@
+{
+  "name": "stheno-image-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "optimize": "node optimize_images.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

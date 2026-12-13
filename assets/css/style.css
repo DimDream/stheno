@@ -18,6 +18,8 @@ body{background:#070503;color:var(--parchment);font-family:"PingFang SC","Hiragi
 
 /* ---- 场景 ---- */
 .scene-bg{position:absolute;left:0;top:0;right:0;bottom:0;background-image:url("../img/背景.png");background-size:cover;background-position:center center;z-index:0}
+/* 现代浏览器改用体积更小的 WebP（降级：不支持时继续用上面的 PNG） */
+@supports (background-image:url("data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA")){.scene-bg{background-image:url("../img/背景.webp")}}
 .halo{position:absolute;left:50%;top:330px;width:540px;height:540px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,205,130,.13),transparent 65%);animation:halo 6s ease-in-out infinite;pointer-events:none;z-index:1}
 @keyframes halo{0%,100%{opacity:.55}50%{opacity:.95}}
 .vignette{position:absolute;left:0;top:0;right:0;bottom:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(4,2,1,.62) 100%);pointer-events:none;z-index:5}
