@@ -1,6 +1,6 @@
 {
   "repo_url": "git@github.com:DimDream/stheno.git",
   "branch": "main",
-  "ssh_key": "G:/stheno_deploy/id_ed25519",
+  "ssh_key": "F:/stheno_deploy/id_ed25519",
   "remote": "origin"
 }
